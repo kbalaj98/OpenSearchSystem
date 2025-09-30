@@ -1,0 +1,6 @@
+mvn install:install-file \
+    -Dfile=/Users/balaji-9617/Downloads/builds/testserver/webapps/ZSTestServer/WEB-INF/lib/ZSTestServer.jar \
+    -DgroupId=com.example \
+    -DartifactId=ZSTestServer \
+    -Dversion=1.0.0 \
+    -Dpackaging=jar

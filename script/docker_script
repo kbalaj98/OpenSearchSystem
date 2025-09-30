@@ -1,0 +1,6 @@
+docker network create opensearch-net
+
+docker run --name opensearch --net opensearch-net -p 9200:9200 -e "discovery.type=single-node" -e "OPENSEARCH_INITIAL_ADMIN_PASSWORD=MySecurePass123" -e "plugins.security.ssl.http.enabled=false" -e "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m" -d  08efa6fd0b0b
+
+
+docker run -d --name docker_dashboard  --net opensearch-net -p 5601:5601 -e "OPENSEARCH_HOSTS=[\"http://opensearch:9200\"]" -e "OPENSEARCH_USERNAME=admin" -e "OPENSEARCH_PASSWORD=MySecurePass123" -e "OPENSEARCH_SSL_VERIFICATIONMODE=none" 1a1fc4665477
